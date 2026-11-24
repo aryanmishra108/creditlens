@@ -5,15 +5,13 @@ Explainable credit scorecards built only from public SEC filings.
 Give it a few US tickers. It pulls each company's 10-K data from SEC EDGAR, computes the ratios a credit analyst looks at, scores them on a transparent scorecard, and writes a short rationale. Every number in the report links back to the exact filing it came from.
 
 ```
-$ python -m creditlens AAPL F DAL
-AAPL     AA    84.1/100  Apple Inc.
-F        BB    51.7/100  Ford Motor Co
-DAL      BBB   61.2/100  Delta Air Lines, Inc.
+$ python -m creditlens --facts-file examples/example_facts.json
+Example Industries Inc. A     79.5/100  Example Industries Inc.
 
 Wrote reports/report.html and reports/report.json
 ```
 
-*(Scores above are illustrative. Run it yourself for current numbers.)*
+*(That's the bundled synthetic company. Run it on real tickers like `AAPL F DAL` for real numbers.)*
 
 ## Why
 
