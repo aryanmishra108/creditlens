@@ -84,10 +84,4 @@ pytest
 - **US filers only.** Foreign companies filing 20-F with IFRS aren't covered.
 - **One year of data.** It doesn't look at quarterly trends, market data like bond spreads, or anything outside the filings.
 
-## Ideas for what's next
 
-- Calibrate the thresholds against real agency ratings for 50 to 100 companies and measure how often the grades agree.
-- Add trends: score the last three years and flag deteriorating companies.
-- Use quarterly 10-Q data for a trailing-twelve-month view.
-- Industry-specific scorecards (utilities and airlines carry very different "normal" leverage).
-- A small web front end.
