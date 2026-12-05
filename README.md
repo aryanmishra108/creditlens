@@ -43,6 +43,14 @@ export ANTHROPIC_API_KEY=...
 python -m creditlens AAPL --llm
 ```
 
+Run the web app locally (opens in your browser):
+
+```bash
+streamlit run app.py
+```
+
+Anyone can use the live version without installing anything. Type a ticker, or share a link like `?ticker=F` that opens straight to a company's scorecard. The public site uses the template rationale only, so it never needs an API key.
+
 Run the tests:
 
 ```bash

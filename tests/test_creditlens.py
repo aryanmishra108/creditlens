@@ -158,3 +158,17 @@ def test_user_agent_required():
     from creditlens.edgar import EdgarClient
     with pytest.raises(ValueError):
         EdgarClient("")
+
+def test_leverage_mentions_net_debt(facts):
+    a = assess(extract(facts))
+    lev = next(f for f in a.factors if f.key == "leverage")
+    # Debt 400M minus cash 120M = 280M net, over EBITDA 200M = 1.4x
+    assert "net leverage is 1.4x" in lev.explanation
+    assert any(f.metric == "cash" for f in lev.facts)
+
+
+def test_cash_above_debt_means_zero_net_debt():
+    big_cash = [_inst(900e6, "2025-12-31", "0000000001-26-000010", "2026-02-19")]
+    a = assess(extract(make_facts(CashAndCashEquivalentsAtCarryingValue=big_cash)))
+    lev = next(f for f in a.factors if f.key == "leverage")
+    assert "net debt is zero" in lev.explanation

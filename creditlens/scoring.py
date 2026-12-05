@@ -117,11 +117,26 @@ def _leverage(fin: Financials) -> Factor:
                       f"The company carries {_money(debt)} of debt but EBITDA was "
                       f"{_money(ebitda)}, so earnings can't service it." + note, facts)
     ratio = debt / ebitda
+
+    # Net debt: cash on hand could repay part of the debt today.
+    net_note = ""
+    cash = c.get("cash")
+    if cash is not None:
+        facts.append(cash)
+        net_debt = debt - cash.value
+        if net_debt <= 0:
+            net_note = (f" Cash of {_money(cash.value)} covers all of the debt, "
+                        f"so net debt is zero.")
+        else:
+            net_ratio = net_debt / ebitda
+            net_note = (f" After subtracting {_money(cash.value)} of cash, "
+                        f"net leverage is {net_ratio:.1f}x.")
+
     return Factor("leverage", "Leverage (debt / EBITDA)", WEIGHTS["leverage"], ratio,
                   f"{ratio:.1f}x", interpolate(ratio, CURVES["leverage"]),
                   f"Debt of {_money(debt)} is {ratio:.1f}x EBITDA of {_money(ebitda)}. "
                   f"Under 2x is typically investment-grade territory; above 5x is highly levered."
-                  + note, facts)
+                  + net_note + note, facts)
 
 
 def _coverage(fin: Financials) -> Factor:
