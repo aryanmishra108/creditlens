@@ -102,7 +102,15 @@ def _leverage(fin: Financials) -> Factor:
     if op is None:
         return _missing("leverage", "Leverage (debt / EBITDA)", "operating income")
     if debt is None:
-        debt, debt_facts = 0.0, []
+        # No debt label found. That usually means the data is missing (for
+        # example, debt reported only by segment), not that the company owes
+        # nothing, so skip this factor instead of scoring it as perfect.
+        return Factor("leverage", "Leverage (debt / EBITDA)", WEIGHTS["leverage"],
+                      None, "not found", None,
+                      "Debt isn't in the SEC's summary data for this company, so "
+                      "leverage is left out of the score. Some companies, like Ford, "
+                      "only report debt split by business segment. Check the 10-K.",
+                      [op])
     ebitda = op.value + (da.value if da else 0.0)
     facts = debt_facts + [op] + ([da] if da else [])
     note = "" if da else " D&A wasn't tagged, so EBITDA is just operating income (a conservative proxy)."

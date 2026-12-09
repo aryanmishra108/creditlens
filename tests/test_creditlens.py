@@ -172,3 +172,11 @@ def test_cash_above_debt_means_zero_net_debt():
     a = assess(extract(make_facts(CashAndCashEquivalentsAtCarryingValue=big_cash)))
     lev = next(f for f in a.factors if f.key == "leverage")
     assert "net debt is zero" in lev.explanation
+
+def test_missing_debt_is_skipped_not_perfect():
+    f = make_facts(LongTermDebtNoncurrent=None, LongTermDebtCurrent=None)
+    a = assess(extract(f))
+    lev = next(x for x in a.factors if x.key == "leverage")
+    assert lev.score is None
+    assert lev.display == "not found"
+    assert any("rescaled" in n for n in a.notes)
